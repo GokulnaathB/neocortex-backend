@@ -91,8 +91,10 @@ const worker = new Worker(
       .where(eq(documents.id, job.data.documentId));
   },
   {
-    concurrency: 100,
     connection: redisConnection,
+    concurrency: 3,
+    drainDelay: 300,
+    stalledInterval: 300000,
   },
 );
 
